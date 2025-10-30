@@ -1,0 +1,29 @@
+<h1>Weather Forecast</h1>
+
+<%= form_with url: forecasts_path, method: :post, local: true, data: { turbo: false } do %>
+  <div style="margin-bottom: 10px;">
+    <label>Enter Address:</label>
+    <%= text_field_tag :address, params[:address], placeholder: "e.g. Cupertino, CA" %>
+    <%= submit_tag "Get Forecast" %>
+  </div>
+<% end %>
+
+<% if flash[:alert] %>
+  <p style="color:red;"><%= flash[:alert] %></p>
+<% end %>
+
+<% if @result.present? %>
+  <% if @result[:error] %>
+    <p style="color:red;"><%= @result[:error] %></p>
+  <% else %>
+    <div style="margin-top: 20px; padding: 10px; border: 1px solid #ccc;">
+      <h3>Forecast Details:</h3>
+      <p><strong>Source:</strong> <%= @result[:from_cache] ? "Cache" : "API" %></p>
+      <p><strong>Temperature:</strong> <%= @result[:data][:temp] %> °C</p>
+      <p><strong>Low:</strong> <%= @result[:data][:temp_min] %> °C</p>
+      <p><strong>High:</strong> <%= @result[:data][:temp_max] %> °C</p>
+      <p><strong>Description:</strong> <%= @result[:data][:description] %></p>
+      <p><strong>Fetched at:</strong> <%= @result[:fetched_at].strftime("%I:%M %p") if @result[:fetched_at] %></p>
+    </div>
+  <% end %>
+<% end %>
